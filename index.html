@@ -13,8 +13,8 @@
       --accent: #b86f52;
       --accent-hover: #9e5c42;
       --border: #ece2d8;
-      --whatsapp: #25D366;
-      --whatsapp-hover: #1ebe5d;
+      --success: #2e7d32;
+      --danger: #c0392b;
     }
 
     * {
@@ -50,8 +50,13 @@
       letter-spacing: 0.5px;
     }
 
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
     nav a {
-      margin-left: 1.5rem;
       text-decoration: none;
       color: var(--text);
       font-weight: 500;
@@ -60,6 +65,25 @@
 
     nav a:hover {
       color: var(--accent);
+    }
+
+    .cart-toggle {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background 0.2s;
+    }
+
+    .cart-toggle:hover {
+      background: var(--accent-hover);
     }
 
     /* Hero Section */
@@ -90,6 +114,8 @@
       border-radius: 999px;
       text-decoration: none;
       font-weight: 600;
+      border: none;
+      cursor: pointer;
       transition: background 0.2s;
     }
 
@@ -199,20 +225,21 @@
       color: var(--text);
     }
 
-    .wa-btn {
-      background: var(--whatsapp);
+    .add-btn {
+      background: var(--accent);
       color: #fff;
-      text-decoration: none;
+      border: none;
       padding: 0.55rem 0.95rem;
       border-radius: 10px;
       font-size: 0.85rem;
       font-weight: 600;
+      cursor: pointer;
       transition: background 0.2s;
       white-space: nowrap;
     }
 
-    .wa-btn:hover {
-      background: var(--whatsapp-hover);
+    .add-btn:hover {
+      background: var(--accent-hover);
     }
 
     /* Info / Policies Section */
@@ -242,6 +269,171 @@
       color: var(--muted);
     }
 
+    /* Cart Drawer & Overlay */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 20;
+      display: none;
+    }
+
+    .overlay.open {
+      display: block;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 100%;
+      max-width: 420px;
+      height: 100vh;
+      background: var(--card);
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -4px 0 24px rgba(0, 0, 0, 0.12);
+      transition: right 0.3s ease;
+    }
+
+    .cart-drawer.open {
+      right: 0;
+    }
+
+    .drawer-header {
+      padding: 1.2rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .drawer-body {
+      padding: 1.2rem 1.5rem;
+      overflow-y: auto;
+      flex-grow: 1;
+    }
+
+    .empty-cart {
+      text-align: center;
+      color: var(--muted);
+      padding: 2rem 0;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--border);
+      gap: 0.75rem;
+    }
+
+    .cart-item-info h4 {
+      font-size: 0.95rem;
+    }
+
+    .cart-item-info p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .remove-btn {
+      background: none;
+      border: none;
+      color: var(--danger);
+      font-size: 0.8rem;
+      cursor: pointer;
+      margin-left: 0.3rem;
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 1rem 0;
+      padding-top: 0.5rem;
+    }
+
+    /* Checkout Form */
+    .checkout-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-top: 1rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+    }
+
+    .checkout-form h3 {
+      font-size: 1.05rem;
+      color: var(--accent);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .order-success {
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+
+    .order-success h3 {
+      color: var(--success);
+      margin-bottom: 0.5rem;
+    }
+
+    .order-success p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
     footer {
       text-align: center;
       padding: 1.5rem;
@@ -253,6 +445,9 @@
     @media (max-width: 600px) {
       header {
         padding: 1rem;
+      }
+      nav a {
+        display: none;
       }
       .hero h1 {
         font-size: 1.85rem;
@@ -267,12 +462,15 @@
     <nav>
       <a href="#shop">Shop</a>
       <a href="#how-to-order">How to Order</a>
+      <button class="cart-toggle" onclick="toggleCart()">
+        🛒 Cart (<span id="cart-count">0</span>)
+      </button>
     </nav>
   </header>
 
   <section class="hero">
     <h1>Handmade Crochet, Made with Love</h1>
-    <p>Soft plushies, everyday bags, and custom pieces crafted to order. Browse our catalog and order directly via WhatsApp—no account needed.</p>
+    <p>Soft plushies, everyday bags, and custom pieces crafted to order. Add your favorites to your cart and order directly on our website—no account needed.</p>
     <a href="#shop" class="btn">Browse Catalog</a>
   </section>
 
@@ -290,12 +488,12 @@
   <section class="info-section" id="how-to-order">
     <div class="info-grid">
       <div>
-        <h3>1. Order on WhatsApp</h3>
-        <p>Click the WhatsApp button on any item to send us your order details or request custom colors.</p>
+        <h3>1. Add to Cart & Checkout</h3>
+        <p>Pick your favorite items, add custom color notes at checkout, and place your order directly on the site.</p>
       </div>
       <div>
         <h3>2. Easy Local Payment</h3>
-        <p>Pay securely via MCB Juice, Blink, or bank transfer once we confirm availability.</p>
+        <p>Pay via MCB Juice, Blink, bank transfer, or Cash on Delivery once we confirm your order.</p>
       </div>
       <div>
         <h3>3. Delivery / Pickup</h3>
@@ -304,17 +502,27 @@
     </div>
   </section>
 
+  <!-- Cart Overlay & Slide-out Drawer -->
+  <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="drawer-header">
+      <h2>Your Order</h2>
+      <button class="close-btn" onclick="toggleCart()">&times;</button>
+    </div>
+    <div class="drawer-body" id="drawer-body">
+      <!-- Cart items & checkout form rendered here -->
+    </div>
+  </aside>
+
   <footer>
     &copy; 2026 Cozy Loops Crochet. Handmade in Mauritius.
   </footer>
 
   <script>
-    // 1. CHANGE THIS to your WhatsApp number (with country code, no + or spaces)
-    const WHATSAPP_NUMBER = "23051234567";
-
-    // 2. EDIT YOUR PRODUCTS HERE (put your own images in an "images/" folder)
+    // 1. EDIT YOUR PRODUCTS HERE (put your own images in an "images/" folder)
     const products = [
       {
+        id: 1,
         name: "Mini Octopus Plushie",
         category: "Plushies",
         price: 350,
@@ -322,6 +530,7 @@
         image: "https://placehold.co/400x300/f3e5d8/7a685d?text=Octopus+Plushie"
       },
       {
+        id: 2,
         name: "Granny Square Tote Bag",
         category: "Bags",
         price: 950,
@@ -329,6 +538,7 @@
         image: "https://placehold.co/400x300/e8dcd1/7a685d?text=Tote+Bag"
       },
       {
+        id: 3,
         name: "Flower Coaster Set (4 pcs)",
         category: "Wearables",
         price: 400,
@@ -336,6 +546,7 @@
         image: "https://placehold.co/400x300/f5ebe0/7a685d?text=Flower+Coasters"
       },
       {
+        id: 4,
         name: "Bucket Hat",
         category: "Wearables",
         price: 750,
@@ -344,33 +555,28 @@
       }
     ];
 
+    let cart = [];
+
     function renderProducts(category = "all") {
       const container = document.getElementById("catalog");
       const filtered = category === "all"
         ? products
         : products.filter(p => p.category === category);
 
-      container.innerHTML = filtered.map(product => {
-        const message = encodeURIComponent(
-          `Hi! I would like to order:\n- ${product.name} (Rs ${product.price})\n\nIs it available?`
-        );
-        const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
-
-        return `
-          <article class="card">
-            <img src="${product.image}" alt="${product.name}" />
-            <div class="card-body">
-              <div class="card-category">${product.category}</div>
-              <h2 class="card-title">${product.name}</h2>
-              <p class="card-desc">${product.desc}</p>
-              <div class="card-footer">
-                <span class="price">Rs ${product.price}</span>
-                <a href="${waLink}" target="_blank" class="wa-btn">Order on WhatsApp</a>
-              </div>
+      container.innerHTML = filtered.map(product => `
+        <article class="card">
+          <img src="${product.image}" alt="${product.name}" />
+          <div class="card-body">
+            <div class="card-category">${product.category}</div>
+            <h2 class="card-title">${product.name}</h2>
+            <p class="card-desc">${product.desc}</p>
+            <div class="card-footer">
+              <span class="price">Rs ${product.price}</span>
+              <button class="add-btn" onclick="addToCart(${product.id})">Add to Cart</button>
             </div>
-          </article>
-        `;
-      }).join("");
+          </div>
+        </article>
+      `).join("");
     }
 
     function filterProducts(category, btn) {
@@ -379,8 +585,143 @@
       renderProducts(category);
     }
 
+    function addToCart(productId) {
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        const product = products.find(p => p.id === productId);
+        cart.push({ ...product, qty: 1 });
+      }
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function changeQty(productId, delta) {
+      const item = cart.find(i => i.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== productId);
+      }
+      updateCartUI();
+    }
+
+    function removeItem(productId) {
+      cart = cart.filter(i => i.id !== productId);
+      updateCartUI();
+    }
+
+    function toggleCart(forceOpen = null) {
+      const drawer = document.getElementById("cart-drawer");
+      const overlay = document.getElementById("overlay");
+      const isOpen = forceOpen !== null ? forceOpen : !drawer.classList.contains("open");
+      drawer.classList.toggle("open", isOpen);
+      overlay.classList.toggle("open", isOpen);
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cart-count").textContent = count;
+
+      const body = document.getElementById("drawer-body");
+      if (cart.length === 0) {
+        body.innerHTML = `<div class="empty-cart"><p>Your cart is empty.</p></div>`;
+        return;
+      }
+
+      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      body.innerHTML = `
+        <div class="cart-items">
+          ${cart.map(item => `
+            <div class="cart-item">
+              <div class="cart-item-info">
+                <h4>${item.name}</h4>
+                <p>Rs ${item.price} each</p>
+              </div>
+              <div class="qty-controls">
+                <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+                <span>${item.qty}</span>
+                <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+                <button class="remove-btn" onclick="removeItem(${item.id})">Remove</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+        <div class="cart-total">
+          <span>Total</span>
+          <span>Rs ${total}</span>
+        </div>
+
+        <form class="checkout-form" onsubmit="placeOrder(event)">
+          <h3>Checkout Details</h3>
+          <div class="form-group">
+            <label for="cust-name">Full Name *</label>
+            <input type="text" id="cust-name" required placeholder="e.g. Sarah Beeharry" />
+          </div>
+          <div class="form-group">
+            <label for="cust-phone">Phone Number *</label>
+            <input type="tel" id="cust-phone" required placeholder="e.g. 5123 4567" />
+          </div>
+          <div class="form-group">
+            <label for="cust-address">Delivery Area / Address *</label>
+            <input type="text" id="cust-address" required placeholder="e.g. Quatre Bornes / Pickup" />
+          </div>
+          <div class="form-group">
+            <label for="cust-payment">Preferred Payment</label>
+            <select id="cust-payment">
+              <option value="MCB Juice">MCB Juice</option>
+              <option value="Blink">Blink</option>
+              <option value="Bank Transfer">Bank Transfer</option>
+              <option value="Cash on Delivery">Cash on Delivery</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="cust-notes">Color Requests / Notes</label>
+            <textarea id="cust-notes" rows="2" placeholder="Optional custom colors or gift message..."></textarea>
+          </div>
+          <button type="submit" class="btn">Place Order (Rs ${total})</button>
+        </form>
+      `;
+    }
+
+    function placeOrder(event) {
+      event.preventDefault();
+      const name = document.getElementById("cust-name").value.trim();
+      const phone = document.getElementById("cust-phone").value.trim();
+      const address = document.getElementById("cust-address").value.trim();
+      const payment = document.getElementById("cust-payment").value;
+      const notes = document.getElementById("cust-notes").value.trim();
+      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const orderId = "CL-" + Math.floor(1000 + Math.random() * 9000);
+
+      const orderData = {
+        orderId,
+        customer: { name, phone, address, payment, notes },
+        items: cart,
+        total
+      };
+
+      // NOTE: To receive orders by email, send `orderData` via fetch() to Formspree / Web3Forms / your backend API here.
+      console.log("New Order Placed:", orderData);
+
+      cart = [];
+      document.getElementById("cart-count").textContent = "0";
+
+      document.getElementById("drawer-body").innerHTML = `
+        <div class="order-success">
+          <h3>Thank you, ${name}!</h3>
+          <p>Your order <strong>${orderId}</strong> for <strong>Rs ${total}</strong> has been received.</p>
+          <p>We will contact you at <strong>${phone}</strong> shortly to confirm availability and ${payment} details.</p>
+          <button class="btn" onclick="toggleCart(false)">Continue Shopping</button>
+        </div>
+      `;
+    }
+
     // Initial render
     renderProducts();
+    updateCartUI();
   </script>
 
 </body>
